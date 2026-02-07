@@ -1,0 +1,229 @@
+/* =========================
+   LOCALITY LABELS STYLES
+   ========================= */
+
+/* Sélecteur spécifique pour les tooltips Leaflet avec classe locality-tooltip */
+.leaflet-tooltip.locality-tooltip,
+.locality-tooltip {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border-radius: 8px !important;
+    color: white !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 8px 14px !important;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.35) !important;
+    white-space: nowrap;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    pointer-events: none;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+    animation: labelPulse 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+    opacity: 1 !important;
+    z-index: 999 !important;
+}
+
+.leaflet-tooltip.locality-tooltip::before {
+    border-top-color: rgba(102, 126, 234, 0.9) !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Définition de l'animation labelPulse */
+@keyframes labelPulse {
+    from {
+        opacity: 0;
+        transform: scale(0.7) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+.locality-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+/* Variantes de couleur */
+.leaflet-marker-pane .locality-tooltip {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* Mode hover - animation supplémentaire */
+.leaflet-popup:hover .locality-tooltip {
+    animation: labelGlow 0.6s ease-in-out infinite;
+}
+
+@keyframes labelGlow {
+    0%, 100% {
+        box-shadow: 0 4px 16px rgba(102, 126, 234, 0.35);
+    }
+    50% {
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.5);
+    }
+}
+
+/* Petit PIN/badge effect */
+.locality-pin {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Bouton de contrôle des labels */
+.locality-labels-control {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #333;
+    letter-spacing: 0.3px;
+}
+
+.locality-labels-control:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: #667eea;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    transform: translateY(-2px);
+}
+
+.locality-labels-control.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: #667eea;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+}
+
+.locality-labels-control .icon {
+    font-size: 16px;
+    animation: iconBounce 0.6s ease-in-out infinite;
+}
+
+.locality-labels-control.active .icon {
+    animation: iconSpin 0.8s linear infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes iconSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Icone de label active/inactive */
+.label-icon {
+    display: inline-block;
+    font-size: 16px;
+}
+
+/* Animation principale */
+@keyframes labelFade {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.locality-tooltip {
+    animation: labelPulse 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+/* Tooltip container amélioré */
+.leaflet-tooltip {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.leaflet-tooltip-top::before {
+    border-top-color: transparent !important;
+}
+
+.leaflet-tooltip-left::before {
+    border-left-color: transparent !important;
+}
+
+.leaflet-tooltip-right::before {
+    border-right-color: transparent !important;
+}
+
+.leaflet-tooltip-bottom::before {
+    border-bottom-color: transparent !important;
+}
+
+/* Texte élégant pour les labels */
+.locality-text {
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Mode sombre pour labels */
+@media (prefers-color-scheme: dark) {
+    .locality-tooltip {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        color: white !important;
+    }
+
+    .locality-tooltip::before {
+        border-top-color: rgba(102, 126, 234, 0.9) !important;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .locality-tooltip {
+        font-size: 11px !important;
+        padding: 6px 12px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .locality-tooltip {
+        font-size: 10px !important;
+        padding: 5px 10px !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    .locality-tooltip {
+        box-shadow: none;
+    }
+}

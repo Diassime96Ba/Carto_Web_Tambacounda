@@ -1,0 +1,91 @@
+{
+  "filterConfiguration": {
+    "panels": [
+      {
+        "id": "TAMBACOUNDA",
+        "displayName": "🌍 Tambacounda - Région Principale",
+        "layerName": "layer_TAMBACOUNDA_1",
+        "priorityAttributes": [
+          "Région",
+          "Statut",
+          "Code"
+        ],
+        "searchableAttributes": [
+          "Région",
+          "Statut",
+          "Code"
+        ]
+      },
+      {
+        "id": "Departments",
+        "displayName": "📍 Departments - Départements",
+        "layerName": "layer_depttc_2",
+        "priorityAttributes": [
+          "dept",
+          "cod_dept",
+          "reg"
+        ],
+        "searchableAttributes": [
+          "dept",
+          "cod_dept",
+          "reg"
+        ]
+      },
+      {
+        "id": "Hydrology",
+        "displayName": "💧 Hydrology - Ressources Hydriques",
+        "layerName": "layer_HydroTC_3",
+        "priorityAttributes": [
+          "NOM",
+          "CODE",
+          "LIBELLE"
+        ],
+        "searchableAttributes": [
+          "NOM",
+          "CODE",
+          "LIBELLE"
+        ]
+      },
+      {
+        "id": "Arrondissements",
+        "displayName": "🗺️ Arrondissements - Divisions Administratives",
+        "layerName": "layer_Arrondissement_TC_4",
+        "priorityAttributes": [
+          "NOMARRO",
+          "ADMI1",
+          "ADMI2",
+          "ADMI3"
+        ],
+        "searchableAttributes": [
+          "NOMARRO",
+          "ADMI1",
+          "ADMI2",
+          "ADMI3"
+        ]
+      }
+    ],
+    "ui": {
+      "position": "topright",
+      "width": 350,
+      "maxHeight": 600,
+      "collapsible": true,
+      "defaultState": "expanded",
+      "searchDebounced": 300,
+      "maxAttributeCount": 8
+    },
+    "export": {
+      "enabled": true,
+      "format": "geojson",
+      "includeTimestamp": true,
+      "filename": "tambacounda_export"
+    },
+    "features": {
+      "globalSearch": true,
+      "layerFilters": true,
+      "combinedFilters": true,
+      "exportData": true,
+      "resetButtons": true,
+      "livePreview": true
+    }
+  }
+}

@@ -1,0 +1,467 @@
+/* =========================
+   FILTER PANEL STYLES
+   ========================= */
+
+.filter-panel {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 380px;
+    max-height: 550px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 998;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: 1px solid #e8e8e8;
+    animation: slideInFilter 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+@keyframes slideInFilter {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.filter-panel-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: none;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-panel-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.filter-panel-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.3px;
+}
+
+.filter-toggle-btn {
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.filter-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.05);
+}
+
+.filter-panel-content {
+    padding: 15px;
+    overflow-y: auto;
+    max-height: 480px;
+    background: white;
+}
+
+.filter-panel-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.filter-panel-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.filter-panel-content::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+.filter-panel-content::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+/* ========================= 
+   SEARCH GROUP 
+   ========================= */
+
+.filter-search-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-search-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.filter-input {
+    padding: 10px 12px;
+    border: 2px solid #e8e8e8;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    font-weight: 500;
+}
+
+.filter-input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+/* ========================= 
+   LAYER FILTERS 
+   ========================= */
+
+.filter-layers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.filter-layer-group {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fafafa;
+}
+
+.filter-layer-header {
+    background: #f8f8f8;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-layer-header:hover {
+    background: #f0f0f0;
+    border-bottom-color: #667eea;
+}
+
+.filter-layer-header h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 0.2px;
+}
+
+.filter-layer-toggle {
+    background: none;
+    border: none;
+    color: #667eea;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+    font-weight: 600;
+}
+
+.filter-layer-content {
+    padding: 12px;
+    display: none;
+    border-top: none;
+    background: white;
+}
+
+.filter-layer-search {
+    margin-bottom: 12px;
+}
+
+.layer-search-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid #e8e8e8;
+    border-radius: 6px;
+    font-size: 12px;
+    background: #fafafa;
+    transition: all 0.3s ease;
+}
+
+.layer-search-input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+}
+
+/* ========================= 
+   ATTRIBUTES 
+   ========================= */
+
+.filter-layer-attributes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.filter-attribute {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filter-attribute-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-attribute-select,
+.filter-attribute-search {
+    padding: 8px 10px;
+    border: 2px solid #e8e8e8;
+    border-radius: 6px;
+    font-size: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filter-attribute-select:focus,
+.filter-attribute-search:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.filter-attribute-select:hover {
+    border-color: #667eea;
+}
+
+.filter-attribute-search::placeholder {
+    color: #999;
+}
+
+/* ========================= 
+   BUTTONS 
+   ========================= */
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 12px;
+}
+
+.filter-btn {
+    flex: 1;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-btn-secondary {
+    background: #f0f0f0;
+    color: #555;
+    border: 2px solid #e0e0e0;
+}
+
+.filter-btn-secondary:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.25);
+}
+
+.filter-btn-small {
+    width: 100%;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn-small:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.25);
+}
+
+/* ========================= 
+   STATUS 
+   ========================= */
+
+.filter-status {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border-top: 2px solid #667eea;
+    padding: 12px 15px;
+    font-size: 11px;
+    color: #1565c0;
+    display: none;
+    line-height: 1.8;
+}
+
+.filter-status small {
+    display: block;
+    padding: 3px 0;
+}
+
+/* ========================= 
+   RESPONSIVE 
+   ========================= */
+
+@media (max-width: 768px) {
+    .filter-panel {
+        width: calc(100vw - 20px);
+        max-width: 380px;
+        left: 10px;
+        top: 70px;
+        max-height: 500px;
+    }
+
+    .filter-panel-content {
+        max-height: 400px;
+    }
+
+    .filter-actions {
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .filter-btn {
+        flex: 1;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-panel {
+        width: calc(100vw - 16px);
+        max-width: none;
+        left: 8px;
+        top: 65px;
+        max-height: 450px;
+    }
+
+    .filter-panel-header h3 {
+        font-size: 13px;
+    }
+
+    .filter-toggle-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .filter-panel-content {
+        max-height: 350px;
+        padding: 12px;
+    }
+
+    .filter-actions {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .filter-btn {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+/* ========================= 
+   ANIMATIONS 
+   ========================= */
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.filter-panel {
+    animation: slideInFilter 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+/* ========================= 
+   UTILITY CLASSES 
+   ========================= */
+
+.filter-hidden {
+    display: none !important;
+}
+
+
+.filter-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
